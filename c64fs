@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""
+C64FS - Advanced Commodore 64 Disk Image Manager
+
+Entry point script. Usage:
+  c64fs list <image>
+  c64fs extract <image> <files...>
+  c64fs info <image>
+  c64fs hexdump <image> <track> <sector>
+  c64fs interactive <image>
+  c64fs stats <image>
+"""
+
+import os
+import sys
+from pathlib import Path
+
+# Re-exec into the project venv if we're not already running inside it,
+# so `./c64fs` works without activating the venv first.
+_here = Path(__file__).resolve().parent
+_venv_python = _here / '.venv' / 'bin' / 'python'
+if _venv_python.is_file() and Path(sys.prefix).resolve() != (_here / '.venv').resolve():
+    os.execv(str(_venv_python), [str(_venv_python), str(Path(__file__).resolve()), *sys.argv[1:]])
+
+sys.path.insert(0, str(_here))
+
+from c64fs_cli import cli
+
+if __name__ == '__main__':
+    cli()
